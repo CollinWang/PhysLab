@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PhysLab 2.0 · 交互力学实验室</title><style>/*CSS*/</style></head><body>
+<header><div class="brand"><svg width="33" height="33" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#18bcac"/><path d="M7 26L28 26M7 22L26 13V22" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"/><circle cx="13" cy="13" r="4" fill="#ffeb9e"/></svg>PhysLab<sup>2.0</sup></div>
+<div id="modes"><button id="rail">连续轨道</button><button id="rigid">刚体沙盒</button><button id="classic">经典实验</button></div>
+<div class="sp"></div><button id="examples">实验库</button><button id="save">保存</button><button id="load">打开</button><button id="help">?</button><button id="project">全屏</button></header>
+<main>
+<aside id="left"><div class="row"><h3>器材库</h3><button id="blank">＋ 新建</button></div><div id="kit"></div><small id="hint"></small><hr><div class="row"><h3>场景对象</h3><button id="group">联动</button></div><div id="layers"></div></aside>
+<article>
+<div id="stage"><canvas id="world"></canvas>
+<div id="tools"><button id="undo" title="撤销">↶</button><button id="redo" title="重做">↷</button><button id="snap" class="on">吸附</button><button id="forces" class="on">受力</button><button id="parts">分解</button><button id="speed">速度</button><button id="trail">轨迹</button><button id="grid" class="on">网格</button></div>
+<div id="headline"><b id="title"></b><span id="status"></span></div>
+<div id="zoom"><button id="minus">−</button><button id="fit">适配</button><button id="plus">＋</button></div><span id="ruler"></span><div id="toast"></div></div>
+<footer><button id="reset" title="复位">↺</button><button id="play">▶ 运行</button><button id="step" title="单步">▷│</button><select id="rate"><option>0.1×</option><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>5×</option></select><input type="range" id="time" min="0" max="0" value="0"><b id="clock"></b><button id="plotToggle">图表</button></footer>
+<div id="plot"><div class="row"><select id="metric"></select><button id="prev" title="上一个事件">‹</button><button id="next" title="下一个事件">›</button><select id="pause"></select><button class="push" id="csv">CSV ↓</button></div><canvas id="graph"></canvas></div>
+</article>
+<aside id="right"><div class="row"><h3>对象参数</h3><button id="remove">删除</button></div><div id="fields"></div><hr><div id="live"></div><hr><h3>事件记录</h3><div id="log"></div></aside>
+</main><div id="mobile"><button id="equip">器材库</button><button id="info">参数与事件</button></div>
+<input type="file" id="file" accept=".json" hidden>
+<dialog><div class="row"><h3 id="dtitle"></h3><button id="close">✕</button></div><div id="content"></div></dialog>
+<section id="legacy" hidden><div class="row"><button id="back">← 返回 2.0</button><b>经典实验 · 1.0</b></div><iframe title="经典实验" id="old"></iframe></section>
+<script>/*JS*/</script></body></html>
